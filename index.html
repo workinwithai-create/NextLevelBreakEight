@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NextLevelBreakEight — Fully Compliant 8-bar Loop Breaker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #eee; margin: 16px; max-width: 960px; }
+button { padding: 10px 16px; margin: 4px; background: #1a1a1a; color: #fff; border: 1px solid #444; cursor: pointer; border-radius: 4px; }
+button:hover { background: #2a2a2a; }
+button.active { background: #2563eb; }
+input, select { padding: 6px; margin: 4px; background: #111; color: #eee; border: 1px solid #333; border-radius: 3px; }
+#status { margin: 12px 0; padding: 8px; background: #1a1a1a; border-radius: 4px; min-height: 1.2em; }
+.missing { color: #f87171; font-weight: bold; }
+#playhead { height: 6px; background: #22c55e; width: 0%; border-radius: 3px; }
+.chair { margin: 10px 0; padding: 10px; background: #111; border-radius: 4px; }
+label { margin-right: 12px; display: inline-block; }
+#tap-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; font-size: 1.5em; cursor: pointer; z-index: 100; text-align: center; }
+.recipe-btns button { min-width: 90px; }
+.note { font-size: 0.85em; color: #999; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="tap-overlay">Tap to start audio<br><small>iOS: silent switch mutes Web Audio</small></div>
+<h1>NextLevelBreakEight</h1>
+<p>8-bar loop breaker. Your BPM, key, and 4-chord progression first. Live recipe switches (Pocket / Gap / Fill / Slam). Full WorkinWithAI Audio Engine compliance: audio-clock lookahead scheduler, live mutable state, exact OfflineAudioContext folded-tail 48 kHz 24-bit WAV + matching MIDI.</p>
+<div id="status">Tap to start…</div>
+<div>
+  <label>BPM (60-180): <input id="bpm" type="number" min="60" max="180" value="92"></label>
+  <label>Key: <select id="key">
+    <option value="C">C</option><option value="C#">C#</option><option value="D">D</option>
+    <option value="D#">D#</option><option value="E">E</option><option value="F">F</option>
+    <option value="F#">F#</option><option value="G">G</option><option value="G#">G#</option>
+    <option value="A">A</option><option value="A#">A#</option><option value="B">B</option>
+  </select></label>
+  <label>Chords (4): <input id="chords" type="text" value="Am F C G" style="width:180px"></label>
+  <label>Bars: <select id="bars"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></label>
+</div>
+<div class="recipe-btns">
+  <button class="active" data-recipe="pocket">Pocket</button>
+  <button data-recipe="gap">Gap</button>
+  <button data-recipe="fill">Fill</button>
+  <button data-recipe="slam">Slam</button>
+</div>
+<div>
+  <button id="play">Play</button>
+  <button id="stop">Stop</button>
+  <button id="export-wav">Export WAV (folded)</button>
+  <button id="export-tail">Export WAV (with tail)</button>
+  <button id="export-midi">Export MIDI</button>
+</div>
+<div style="margin:10px 0; background:#222; height:8px; border-radius:4px; position:relative;">
+  <div id="playhead"></div>
+</div>
+<div class="note">
+  Samples generated procedurally for this elevated demo (honest kick/snare/hihat/bass/piano oscillators). In production pin real CC0 FluidR3 or similar under /public/samples/ or @sha. Peak limited ≤ −1 dBFS. Free. 
+</div>
+<script src="app.js"></script>
+</body>
+</html>
